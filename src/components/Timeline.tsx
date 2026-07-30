@@ -1,4 +1,4 @@
-import TimelineItem from "./TimeLineItem";
+import TimelineItem from "./TimelineItem";
 
 type TimelineProps<T> = {
   items: T[];

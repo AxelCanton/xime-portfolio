@@ -1,61 +1,63 @@
-import { __ } from "@lib/translator";
+import { useLanguage } from "@lib/useLanguage";
 import FooterNavPart from "./FooterNavPart";
 
-const FOOTER_DATA = {
-  navigation: {
-    title: __("Navigation"),
-    elements: [
-      { text: __("Accueil"), href: "/home" },
-      { text: __("Projets"), href: "/projects" },
-      { text: __("À propos"), href: "/me" },
-      { text: __("Contact"), href: "/contact" },
-    ],
-  },
-
-  projects: {
-    title: __("Projets"),
-    elements: [
-      {
-        text: __("SOLEM - Design system"),
-        href: "/projects/solem-design-system",
-      },
-      {
-        text: __("SOLEM - Programmation Visuelle"),
-        href: "/projects/solem-programmation-visuelle",
-      },
-      {
-        text: __("SOLEM - Onboarding"),
-        href: "/projects/solem-onboarding",
-      },
-      {
-        text: __("Indygo - Redesign de la plateforme"),
-        href: "/projects/indygo-redesign",
-      },
-      {
-        text: __("Aantaj - E-commerce de Kombucha"),
-        href: "/projects/aantaj-ecommerce-kombucha",
-      },
-    ],
-  },
-
-  contact: {
-    title: __("Contact"),
-    elements: [
-      {
-        text: "LinkedIn",
-        href: "https://www.linkedin.com/in/ton-profil",
-      },
-      {
-        text: "ximenamef@gmail.com",
-        href: "mailto:ximenamef@gmail.com",
-      },
-    ],
-  },
-};
-
 const Footer = () => {
+  const { t } = useLanguage();
+
+  const FOOTER_DATA = {
+    navigation: {
+      title: t.footer.navigationTitle,
+      elements: [
+        { text: t.nav.home, href: "/home" },
+        { text: t.nav.projects, href: "/projects" },
+        { text: t.nav.about, href: "/me" },
+        { text: t.nav.contact, href: "/contact" },
+      ],
+    },
+
+    projects: {
+      title: t.footer.projectsTitle,
+      elements: [
+        {
+          text: "SOLEM - Design System",
+          href: "/projects/solem-design-system",
+        },
+        {
+          text: "SOLEM - Programmation Visuelle",
+          href: "/projects/solem-programmation-visuelle",
+        },
+        {
+          text: "SOLEM - Onboarding",
+          href: "/projects/solem-onboarding",
+        },
+        {
+          text: "Indygo - Refonte",
+          href: "/projects/indygo-redesign",
+        },
+        {
+          text: "Aantaj - E-commerce",
+          href: "/projects/aantaj-ecommerce-kombucha",
+        },
+      ],
+    },
+
+    contact: {
+      title: t.footer.contactTitle,
+      elements: [
+        {
+          text: "LinkedIn",
+          href: "https://www.linkedin.com/in/ton-profil",
+        },
+        {
+          text: t.footer.email,
+          href: `mailto:${t.footer.email}`,
+        },
+      ],
+    },
+  };
+
   return (
-    <footer className="bg-background-default height h-412 flex justify-between">
+    <footer className="flex h-[412px] w-full flex-wrap items-start justify-between gap-y-4 bg-[#2c2c2c] px-16 pt-16 pb-32">
       <svg
         width="100"
         height="100"
@@ -69,7 +71,7 @@ const Footer = () => {
         />
       </svg>
 
-      <div className="flex justify-between">
+      <div className="flex items-start gap-4">
         <FooterNavPart {...FOOTER_DATA.navigation} />
         <FooterNavPart {...FOOTER_DATA.projects} />
         <FooterNavPart {...FOOTER_DATA.contact} />

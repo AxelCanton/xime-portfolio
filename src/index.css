@@ -5,3 +5,16 @@
 
   --spacing: 1px;
 }
+
+@keyframes band-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+
+.animate-band-scroll {
+  animation: band-scroll 20s linear infinite;
+}

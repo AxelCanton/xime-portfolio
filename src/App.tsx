@@ -1,8 +1,12 @@
-import "./App.css";
 import Router from "./Router";
+import { LanguageProvider } from "@lib/LanguageContext";
 
 function App() {
-  return <Router />;
+  return (
+    <LanguageProvider>
+      <Router />
+    </LanguageProvider>
+  );
 }
 
 export default App;

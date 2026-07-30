@@ -1,17 +1,20 @@
-import { __ } from "@lib/translator";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
+import { useLanguage } from "@lib/useLanguage";
 import LanguageSelector from "./LanguageSelector";
 
-const TOPBAR_DATA = [
-  { text: __("Accueil"), href: "/home" },
-  { text: __("Projets"), href: "/projects" },
-  { text: __("À propos"), href: "/me" },
-  { text: __("Contact"), href: "/contact" },
-];
-
 const Topbar = () => {
+  const { t } = useLanguage();
+  const location = useLocation();
+
+  const links = [
+    { text: t.nav.home, href: "/home" },
+    { text: t.nav.projects, href: "/projects" },
+    { text: t.nav.about, href: "/me" },
+    { text: t.nav.contact, href: "/contact" },
+  ];
+
   return (
-    <nav className="flex h-86 items-center justify-between">
+    <nav className="sticky top-0 z-50 flex items-center justify-between bg-[#fffcf3] px-[60px] py-5 shadow-[0px_1px_4px_0px_rgba(12,12,13,0.1)]">
       <svg
         width="46"
         height="46"
@@ -25,14 +28,17 @@ const Topbar = () => {
         />
       </svg>
 
-      <ul className="flex gap-30">
-        {TOPBAR_DATA.map(({ href, text }) => {
+      <ul className="flex items-center justify-center gap-8">
+        {links.map(({ href, text }) => {
+          const isActive = location.pathname === href;
+
           return (
-            <li>
+            <li key={href}>
               <Link
-                to={{
-                  pathname: href,
-                }}
+                to={href}
+                className={`flex items-center justify-center rounded-full px-2 py-3 text-base font-semibold transition-colors ${
+                  isActive ? "text-[#ff7547]" : "text-[#1e1e1e]"
+                }`}
               >
                 {text}
               </Link>
@@ -40,6 +46,7 @@ const Topbar = () => {
           );
         })}
       </ul>
+
       <LanguageSelector />
     </nav>
   );

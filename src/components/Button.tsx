@@ -1,41 +1,33 @@
-import type { ButtonHTMLAttributes, FC } from "react";
+import type { AnchorHTMLAttributes, FC, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "danger";
+type ButtonVariant = "primary" | "outline";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   variant?: ButtonVariant;
-  loading?: boolean;
+  icon?: ReactNode;
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-blue-600 text-white hover:bg-blue-700",
-  secondary: "bg-gray-200 text-gray-900 hover:bg-gray-300",
-  danger: "bg-red-600 text-white hover:bg-red-700",
+  primary:
+    "bg-[#ff7547] border-[0.5px] border-[#d9d9d9] text-white hover:bg-[#e8663b]",
+  outline: "text-white hover:bg-white/10",
 };
 
 const Button: FC<ButtonProps> = ({
   children,
   variant = "primary",
+  icon,
   className = "",
-  disabled,
   ...props
 }) => {
   return (
-    <button
-      className={`
-        inline-flex items-center justify-center
-        px-4 py-2 rounded-lg
-        font-medium
-        transition-colors
-        disabled:opacity-50 disabled:cursor-not-allowed
-        ${variantClasses[variant]}
-        ${className}
-      `}
-      disabled={disabled}
+    <a
+      className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 overflow-clip rounded-[60px] px-6 py-3.5 text-xl font-semibold tracking-[-0.3px] transition-colors ${variantClasses[variant]} ${className}`}
       {...props}
     >
       {children}
-    </button>
+      {icon}
+    </a>
   );
 };
 
